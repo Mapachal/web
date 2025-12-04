@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Primera Chamba - Ofertas de Trabajo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* === CUERPO PRINCIPAL (Con fondo animado) === */
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #2c3e50;
+      /* background: #f8f9fa; */ /* Comentamos el fondo original */
+      padding-bottom: 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative; /* Necesario para que el contenido esté encima del fondo */
+      overflow-x: hidden; /* Evita scroll horizontal no deseado */
+    }
+
+    .contenedor {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* === ENCABEZADO PRINCIPAL (Igual al de informacion.html) === */
+  .encabezado {
+    /* Azul oscuro muy claro y menos translúcido (más opaco) */
+    background: rgba(10, 15, 30, 0.9); /* Ajustamos la opacidad a 0.9 */
+    /* Opcional: Si aún parece muy débil, puedes usar 0.95 */
+    /* background: rgba(10, 15, 30, 0.95); */
+    color: white;
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+    .titulo-sitio {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: white;
+      background: linear-gradient(to right, #ff6b6b, #4ecdc4, #6a11cb, #2575fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: resplandor 2s ease-in-out infinite alternate;
+      text-align: center;
+    }
+
+    @keyframes resplandor {
+      from { text-shadow: 0 0 5px rgba(255, 255, 255, 0.8); }
+      to { text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 30px rgba(255, 255, 255, 0.8); }
+    }
+
+    /* === MENÚ DESPLEGABLE (Igual al de informacion.html) === */
+    .menu-desplegable {
+      background:  rgba(10, 15, 30, 0.75);
+      padding: 12px 0;
+      position: sticky; /* Ahora sí es sticky */
+      top: 72px; /* Ajuste para que esté debajo del encabezado */
+      z-index: 199;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap; /* Permitir saltos de línea si es necesario */
+      gap: 1rem; /* Ajustar el espaciado */
+    }
+
+    .menu-item {
+      position: relative;
+      display: inline-block;
+    }
+
+    .menu-desplegable a {
+      color: rgba(255, 255, 255, 0.7); /* Texto menos opaco por defecto */
+      /* ... otros estilos ... */
+      transition: all 0.3s ease;
+      border-radius: 30px; /* Ajustar radio para coincidir con el estilo nuevo */
+      padding: 0.7rem 1.3rem;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .menu-desplegable a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      width: 0;
+      height: 2.5px;
+      background: #fff;
+      transition: width 0.3s ease, left 0.3s ease;
+    }
+
+    .menu-desplegable a:hover::after {
+      width: 70%;
+      left: 15%;
+    }
+
+    .menu-desplegable a:hover {
+      color: #ffffff; /* Texto blanco al hacer hover */
+      background: linear-gradient(45deg, #ff6b6b, #ffd166, #06d6a0, #118ab2, #073b4c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: saturate(2.5); /* Aumenta la saturación del texto */
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .menu-desplegable a.activo {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #1a2a3a;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      border-radius: 8px;
+      z-index: 1000;
+      padding: 10px 0;
+    }
+
+    .menu-item:hover .submenu {
+      display: block;
+    }
+
+    .submenu a {
+      color: #ccc;
+      padding: 10px 20px;
+      text-decoration: none;
+      display: block;
+      transition: background-color 0.3s;
+    }
+
+    .submenu a:hover {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    /* === DIFUMINADO ENTRE ENCABEZADO Y MENÚ  === */
+    .difuminado-intermedio {
+      position: absolute; /* Cambiado a absolute */
+      top: 72px; /* Misma posición que el menú */
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      z-index: 198;
+      pointer-events: none;
+      filter: blur(8px);
+      opacity: 0.8;
+      transform: translateY(-5px);
+      transition: transform 0.5s ease;
+    }
+
+    .difuminado-intermedio.visible {
+      transform: translateY(0);
+    }
+
+    /* === CONTENIDO PRINCIPAL === */
+    #contenido-principal {
+      padding-top: 140px; /* Ajuste para compensar el encabezado y menú sticky */
+      flex-grow: 1;
+      position: relative; /* Para z-index si es necesario */
+      z-index: 10; /* Asegura que el contenido esté por encima del fondo */
+    }
+
+    section {
+      padding: 4rem 0;
+      background-color: rgba(248, 249, 250, 0.9); /* Fondo ligeramente claro para el contenido */
+      border-radius: 10px; /* Bordes redondeados suaves */
+      margin-bottom: 1.5rem; /* Espacio entre secciones */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Sombra sutil */
+      /* --- ESTILO NUEVO: Centrado con margen --- */
+      max-width: 900px; /* Ancho máximo */
+      margin: 4rem auto; /* Margen superior/inferior, centrado */
+      width: 90%; /* Ancho adaptable */
+    }
+
+    .seccion-titulo {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      font-family: 'Montserrat', sans-serif;
+      color: #2c3e50;
+      position: relative;
+    }
+
+    .seccion-titulo::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+      border-radius: 2px;
+    }
+
+    /* === OFERTAS DE TRABAJO (Reestructuradas como solicitaste) === */
+    .ofertas-contenedor {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Ancho mínimo de 320px */
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .oferta-tarjeta {
+      background: white;
+      border-radius: 16px; /* Bordes más redondeados */
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex; /* Layout flex para imagen y contenido */
+      flex-direction: column; /* Asegura que el botón esté abajo */
+      height: 100%; /* Altura uniforme para alinear el botón */
+    }
+
+    .oferta-tarjeta:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    .oferta-imagen-container {
+      width: 100%; /* La imagen ocupa todo el ancho de la tarjeta */
+      height: 160px; /* Altura fija */
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .oferta-imagen {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Rellena el contenedor sin deformar */
+      display: block; /* Elimina espacio extra debajo de la imagen */
+    }
+
+    .oferta-contenido {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between; /* Empuja el botón hacia abajo */
+      flex-grow: 1; /* Ocupa el espacio disponible */
+    }
+
+    .oferta-titulo {
+      font-size: 1.1rem;
+      color: #007BFF;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .oferta-descripcion {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      flex-grow: 1; /* Ocupa el espacio disponible para empujar el botón hacia abajo */
+    }
+
+    .oferta-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    .oferta-fecha {
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+
+/* === BOTÓN DE POSTULACIÓN — FORMAL + OLA REAL === */
+.boton-postular {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0.75rem 1.8rem;
+
+  background: #0d47a1; /* Azul formal */
+  color: #ffffff;
+  border: none;
+  border-radius: 35px;
+
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+
+  transition: background 0.25s ease;
+}
+
+/* Texto simple */
+.boton-postular span {
+  color: #ffffff;
+}
+
+/* OLA (ripple) siempre visible */
+.boton-postular::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 0;
+  height: 0;
+
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+
+  transition:
+    width 0.45s ease-out,
+    height 0.45s ease-out,
+    opacity 0.45s ease-out;
+}
+
+/* CUANDO EL CURSOR ENTRA: se expande la onda */
+.boton-postular:hover::after {
+  width: 260%;
+  height: 260%;
+  opacity: 1;
+}
+
+/* Oscurecer botón al hover */
+.boton-postular:hover {
+  background: #093981;
+}
+
+
+    /* === BOTÓN "HACER TU CV" === */
+    .boton-hacer-cv {
+      display: block;
+      margin: 3rem auto 0; /* Margen superior e inferior, centrado */
+      padding: 0.8rem 2rem;
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(106, 17, 203, 0.4);
+    }
+
+    .boton-hacer-cv:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(106, 17, 203, 0.6);
+    }
+
+    /* === FORMULARIO CV (Estilo modificado) === */
+    .formulario-cv {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      /* padding: 2rem; */ /* Ajustado */
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      z-index: 1001;
+      width: 90%; /* Ancho adaptable */
+      max-width: 500px; /* Ancho máximo más pequeño */
+      display: none; /* Oculto por defecto */
+      /* --- Estilo nuevo: Forma rectangular más larga y centrada --- */
+      min-height: 70vh; /* Mínimo 70% de la altura de la ventana */
+      max-height: 90vh; /* Máximo 90% de la altura de la ventana */
+      overflow-y: auto; /* Barra de desplazamiento si es necesario */
+      padding: 2rem 1.5rem; /* Ajuste de padding */
+    }
+
+    .formulario-cv h3 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+    }
+
+    .formulario-cv label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #2c3e50;
+    }
+
+    .formulario-cv input,
+    .formulario-cv select, /* Añadido select */
+    .formulario-cv textarea {
+      width: 100%;
+      padding: 0.7rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .formulario-cv textarea {
+      min-height: 80px; /* Altura mínima para áreas de texto */
+      resize: vertical; /* Permite redimensionar solo verticalmente */
+    }
+
+    .formulario-cv-botones {
+      display: flex;
+      justify-content: space-between; /* Espacia los botones a los lados */
+      gap: 1rem;
+      margin-top: 1rem; /* Espacio encima de los botones */
+    }
+
+    .formulario-cv-botones button {
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      flex: 1; /* Ocupan el mismo ancho */
+    }
+
+    .boton-enviar-cv {
+      background: #28a745;
+      color: white;
+      border: none;
+    }
+
+    .boton-cancelar-cv {
+      background: #6c757d;
+      color: white;
+      border: none;
+    }
+
+    /* === NOTIFICACIÓN === */
+    .notificacion {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-150%);
+      background: white;
+      color: #2c3e50;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: transform 0.4s ease;
+    }
+
+    .notificacion.mostrar {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .notificacion.exito {
+      border-left: 5px solid #28a745;
+    }
+
+    .notificacion.error {
+      border-left: 5px solid #dc3545;
+    }
+
+    .notificacion-icono {
+      font-size: 1.5rem;
+    }
+
+    .notificacion.mensaje {
+      font-weight: 500;
+    }
+
+    /* === OVERLAY PARA MODALES === */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 1000;
+      display: none; /* Oculto por defecto */
+    }
+
+    /* === MODAL INSTRUCCIONES CV (Botón flotante) === */
+    .modal-instrucciones {
+      position: fixed;
+      bottom: 80px; /* Espacio para el botón flotante */
+      right: 20px;
+      background: rgba(50, 50, 60, 0.9); /* Color plomo/azulado con transparencia */
+      color: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 1002;
+      width: 300px;
+      max-width: 90%;
+      display: none; /* Oculto por defecto */
+      backdrop-filter: blur(10px); /* Efecto de vidrio */
+    }
+
+    .modal-instrucciones-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .modal-instrucciones-titulo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.2rem;
+      margin: 0;
+      text-align: center;
+      flex-grow: 1; /* Para centrar el título con el botón de cerrar */
+      color: #ff4d4d; /* Título en ROJO */
+    }
+
+    .cerrar-modal-instrucciones {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .cerrar-modal-instrucciones:hover {
+      color: #ff6b6b;
+    }
+
+    .pasos-cv {
+      list-style-type: decimal;
+      padding-left: 1.2rem;
+    }
+
+    .pasos-cv li {
+      margin-bottom: 0.8rem;
+      line-height: 1.4;
+    }
+
+    /* === BOTÓN FLOTANTE (Hoja) === */
+    .boton-flotante {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 70px; /* Ajustado para ser más ancho */
+      height: 70px; /* Ajustado para ser más ancho */
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      z-index: 999; /* Z-index muy alto para estar encima de todo */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .boton-flotante:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px rgba(106, 17, 203, 0.5);
+    }
+
+    /* === PESTAÑAS (FORO / VIDEOS) === */
+    .pestanas {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+      gap: 1rem;
+    }
+
+    .pestana-btn {
+      padding: 0.6rem 1.5rem;
+      background: #222;
+      color: #aaa;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .pestana-btn.activo {
+      background: #6a11cb;
+      color: white;
+    }
+
+    .contenido-pestanas > div {
+      display: none;
+    }
+
+    .contenido-pestanas > div.activo {
+      display: block;
+    }
+
+    /* === FORO === */
+    .comentario {
+      background: white;
+      padding: 1.2rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .comentario-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .comentario-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ddd;
+      margin-right: 1rem;
+    }
+
+    .comentario-info h4 {
+      color: #2c3e50;
+      margin: 0;
+    }
+
+    .comentario-info span {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    .comentario-texto {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .respuesta {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+    }
+
+    .respuesta-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .respuesta-texto {
+      color: #555;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* === VIDEOS === */
+    .videos-contenedor {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .video-tarjeta {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    .video-miniatura {
+      height: 160px;
+      background: #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #666;
+    }
+
+    .video-miniatura::after {
+      content: '▶';
+      position: absolute;
+      color: white;
+      font-size: 2rem;
+      opacity: 0.8;
+    }
+
+    .video-info {
+      padding: 1rem;
+    }
+
+    .video-info h3 {
+      color: #2c3e50;
+      margin-bottom: 0.3rem;
+    }
+
+    .video-info p {
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    /* === FOOTER CON CUADRADITOS === */
+            .footer-cuadricula-1 {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px; /* Altura del footer */
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      line-height: 60px; /* Centrado vertical */
+      font-family: 'Poppins', sans-serif;
+      z-index: 90;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+    }
+
+    .footer-cuadricula-1::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 20px 20px; /* Tamaño de los cuadrados */
+      z-index: -1;
+    }
+    /* Estilo del footer con cuadraditos */
+    .pie-pagina::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,0.05) 10px,
+        rgba(255,255,255,0.05) 20px
+      );
+      z-index: -1;
+    }
+
+    /* === ESTILOS PARA EL FONDO ANIMADO (Tomados de informacion.html) === */
+    #canvas-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1; /* Debe ser el más bajo */
+      pointer-events: none; /* Para que no interfiera con la interacción del usuario */
+    }
+
+    @media (max-width: 768px) {
+      .titulo-sitio {
+        font-size: 1.6rem;
+      }
+      .menu-desplegable {
+        flex-direction: column;
+        align-items: center;
+      }
+      .ofertas-contenedor,
+      .videos-contenedor {
+        grid-template-columns: 1fr;
+      }
+      /* Ajustar el fondo en móviles */
+      .gradient-sphere {
+        filter: blur(40px); /* Menos blur en móvil */
+      }
+      .sphere-1 { width: 60vw; height: 60vw; }
+      .sphere-2 { width: 65vw; height: 65vw; }
+      .sphere-3 { width: 50vw; height: 50vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONTENEDOR PARA EL CANVAS DEL FONDO ANIMADO (Tomado de informacion.html) -->
+  <div id="canvas-container"></div>
+
+  <!-- Encabezado Principal -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <h2 class="titulo-sitio">Mi Primera Chamba - Ofertas</h2>
+    </div>
+  </header>
+
+  <!-- DIFUMINADO ENTRE ENCABEZADO Y MENÚ -->
+  <div class="difuminado-intermedio" id="difuminado-intermedio"></div>
+
+  <!-- Menú Desplegable -->
+  <nav class="menu-desplegable">
+    <div class="menu-item">
+      <a href="index.html">Inicio</a>
+    </div>
+    <div class="menu-item">
+      <a href="informacion.html">Información</a>
+    </div>
+    <div class="menu-item">
+      <a href="#" class="activo">Buscar Trabajo</a>
+    </div>
+    <div class="menu-item">
+      <a href="#foro">Foro</a>
+    </div>
+    <div class="menu-item">
+      <a href="#videos">Videos</a>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div id="contenido-principal">
+
+    <!-- SECCIÓN: OFERTAS DE TRABAJO -->
+    <section id="ofertas">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Ofertas de Trabajo</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #555;">Encuentra tu primera oportunidad laboral. ¡Postúlate hoy mismo!</p>
+        <div class="ofertas-contenedor">
+          <!-- Oferta 1 -->
+          <div class="oferta-tarjeta">
+            <div class="oferta-imagen-container">
+              <img src="https://via.placeholder.com/300x160/6a11cb/FFFFFF?text=Empresa+A" alt="Empresa A" class="oferta-imagen">
+            </div>
+            <div class="oferta-contenido">
+              <div>
+                <h3 class="oferta-titulo">Asistente Administrativo</h3>
+                <p class="oferta-descripcion">Buscamos un asistente administrativo para apoyar en tareas de oficina. Ideal para jóvenes recién egresados.</p>
+                <div class="oferta-meta">
+                  <span>📍 Lima</span>
+                  <span>💰 S/ 1000 - S/ 1500</span>
+                </div>
+              </div>
+              <button class="boton-postular" onclick="mostrarNotificacion('success', '¡Tu CV ha sido enviado para la posición de Asistente Administrativo!')"><span>Postularme</span></button>
+            </div>
+          </div>
+          <!-- Oferta 2 -->
+          <div class="oferta-tarjeta">
+            <div class="oferta-imagen-container">
+              <img src="https://via.placeholder.com/300x160/2575fc/FFFFFF?text=Empresa+B" alt="Empresa B" class="oferta-imagen">
+            </div>
+            <div class="oferta-contenido">
+              <div>
+                <h3 class="oferta-titulo">Vendedor/a Retail</h3>
+                <p class="oferta-descripcion">Se requiere vendedor para tienda de ropa. Experiencia no necesaria, se brinda capacitación.</p>
+                <div class="oferta-meta">
+                  <span>📍 Cusco</span>
+                  <span>💰 S/ 800 - S/ 1200</span>
+                </div>
+              </div>
+              <button class="boton-postular" onclick="mostrarNotificacion('success', '¡Tu CV ha sido enviado para la posición de Vendedor/a Retail!')"><span>Postularme</span></button>
+            </div>
+          </div>
+          <!-- Oferta 3 -->
+          <div class="oferta-tarjeta">
+            <div class="oferta-imagen-container">
+              <img src="https://via.placeholder.com/300x160/4ecdc4/000000?text=Empresa+C" alt="Empresa C" class="oferta-imagen">
+            </div>
+            <div class="oferta-contenido">
+              <div>
+                <h3 class="oferta-titulo">Practicante de Marketing</h3>
+                <p class="oferta-descripcion">Buscamos practicantes de marketing para trabajar en proyectos digitales. Estudiantes de comunicación o afines.</p>
+                <div class="oferta-meta">
+                  <span>📍 Arequipa</span>
+                  <span>💰 S/ 500 - S/ 800</span>
+                </div>
+              </div>
+              <button class="boton-postular" onclick="mostrarNotificacion('success', '¡Tu CV ha sido enviado para la posición de Practicante de Marketing!')"><span>Postularme</span></button>
+            </div>
+          </div>
+          <!-- Oferta 4 -->
+          <div class="oferta-tarjeta">
+            <div class="oferta-imagen-container">
+              <img src="https://via.placeholder.com/300x160/ff6b6b/FFFFFF?text=Empresa+D" alt="Empresa D" class="oferta-imagen">
+            </div>
+            <div class="oferta-contenido">
+              <div>
+                <h3 class="oferta-titulo">Cajero/a</h3>
+                <p class="oferta-descripcion">Atención al cliente en caja. Disponibilidad de horarios.</p>
+                <div class="oferta-meta">
+                  <span>📍 Trujillo</span>
+                  <span>💰 S/ 900 - S/ 1300</span>
+                </div>
+              </div>
+              <button class="boton-postular" onclick="mostrarNotificacion('success', '¡Tu CV ha sido enviado para la posición de Cajero/a!')"><span>Postularme</span></button>
+            </div>
+          </div>
+          <!-- Oferta 5 -->
+          <div class="oferta-tarjeta">
+            <div class="oferta-imagen-container">
+              <img src="https://via.placeholder.com/300x160/ffd166/000000?text=Empresa+E" alt="Empresa E" class="oferta-imagen">
+            </div>
+            <div class="oferta-contenido">
+              <div>
+                <h3 class="oferta-titulo">Recepcionista</h3>
+                <p class="oferta-descripcion">Atención de llamadas, recepción de visitas. Experiencia deseable.</p>
+                <div class="oferta-meta">
+                  <span>📍 Chiclayo</span>
+                  <span>💰 S/ 850 - S/ 1100</span>
+                </div>
+              </div>
+              <button class="boton-postular" onclick="mostrarNotificacion('success', '¡Tu CV ha sido enviado para la posición de Recepcionista!')"><span>Postularme</span></button>
+            </div>
+          </div>
+          <!-- Oferta 6 -->
+          <div class="oferta-tarjeta">
+            <div class="oferta-imagen-container">
+              <img src="https://via.placeholder.com/300x160/06d6a0/000000?text=Empresa+F" alt="Empresa F" class="oferta-imagen">
+            </div>
+            <div class="oferta-contenido">
+              <div>
+                <h3 class="oferta-titulo">Diseñador Gráfico Júnior</h3>
+                <p class="oferta-descripcion">Creación de contenido gráfico para redes sociales y campañas. Portfolio requerido.</p>
+                <div class="oferta-meta">
+                  <span>📍 Piura</span>
+                  <span>💰 S/ 1200 - S/ 1600</span>
+                </div>
+              </div>
+              <button class="boton-postular" onclick="mostrarNotificacion('success', '¡Tu CV ha sido enviado para la posición de Diseñador Gráfico Júnior!')"><span>Postularme</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTÓN "HACER TU CV" -->
+    <div style="text-align: center;">
+      <button class="boton-hacer-cv" id="btn-abrir-formulario">Hacer tu CV</button>
+    </div>
+
+    <!-- PESTAÑAS: FORO Y VIDEOS -->
+    <section id="pestanas">
+      <div class="contenedor">
+        <div class="pestanas">
+          <button class="pestana-btn activo" data-target="foro">Foro</button>
+          <button class="pestana-btn" data-target="videos">Videos</button>
+        </div>
+
+        <div class="contenido-pestanas">
+          <!-- FORO -->
+          <div id="foro" class="activo">
+            <h3 class="seccion-titulo">Comunidad y Discusión</h3>
+            <div class="comentario">
+              <div class="comentario-header">
+                <div class="comentario-avatar" style="background: #4ecdc4;"></div>
+                <div class="comentario-info">
+                  <h4>Sofía R.</h4>
+                  <span>Hace 2 días</span>
+                </div>
+              </div>
+              <div class="comentario-texto">
+                ¡Conseguí mi primer trabajo gracias a este sitio! Me ayudaron a preparar mi CV y me dieron tips para la entrevista.
+              </div>
+              <div class="respuesta">
+                <div class="respuesta-header">
+                  <div class="comentario-avatar" style="background: #555;"></div>
+                  <div class="comentario-info">
+                    <h4>Tú</h4>
+                    <span>Justo ahora</span>
+                  </div>
+                </div>
+                <p class="respuesta-texto">
+                  ¡Qué bueno, Sofía! ¿Podrías contarme qué puesto conseguiste?
+                </p>
+              </div>
+              <div class="respuesta">
+                <div class="respuesta-header">
+                  <div class="comentario-avatar" style="background: #ff6b6b;"></div>
+                  <div class="comentario-info">
+                    <h4>Carlos M.</h4>
+                    <span>Hace 1 día</span>
+                  </div>
+                </div>
+                <p class="respuesta-texto">
+                  @SofíaR ¡Felicidades! ¿Podrías compartir qué tipo de empresa era?
+                </p>
+              </div>
+            </div>
+            <div class="comentario">
+              <div class="comentario-header">
+                <div class="comentario-avatar" style="background: #6a11cb;"></div>
+                <div class="comentario-info">
+                  <h4>Diego M.</h4>
+                  <span>Hace 1 semana</span>
+                </div>
+              </div>
+              <div class="comentario-texto">
+                ¿Alguien ha tenido entrevistas online? ¿Cómo fue su experiencia?
+              </div>
+            </div>
+            <div class="comentario">
+              <div class="comentario-header">
+                <div class="comentario-avatar" style="background: #118ab2;"></div>
+                <div class="comentario-info">
+                  <h4>Ana T.</h4>
+                  <span>Hace 3 días</span>
+                </div>
+              </div>
+              <div class="comentario-texto">
+                ¿Qué tipo de habilidades blandas valoran más en las startups?
+              </div>
+            </div>
+          </div>
+
+          <!-- VIDEOS -->
+          <div id="videos" class="oculto">
+            <h3 class="seccion-titulo">Videos Informativos</h3>
+            <div class="videos-contenedor">
+              <div class="video-tarjeta">
+                <div class="video-miniatura">Video 1</div>
+                <div class="video-info">
+                  <h3>Cómo preparar tu CV sin experiencia</h3>
+                  <p>Duración: 6 min</p>
+                </div>
+              </div>
+              <div class="video-tarjeta">
+                <div class="video-miniatura">Video 2</div>
+                <div class="video-info">
+                  <h3>5 errores que debes evitar en tu primera entrevista</h3>
+                  <p>Duración: 8 min</p>
+                </div>
+              </div>
+              <div class="video-tarjeta">
+                <div class="video-miniatura">Video 3</div>
+                <div class="video-info">
+                  <h3>Experiencias reales: jóvenes cuentan su primera chamba</h3>
+                  <p>Duración: 12 min</p>
+                </div>
+              </div>
+              <div class="video-tarjeta">
+                <div class="video-miniatura">Video 4</div>
+                <div class="video-info">
+                  <h3>Las soft skills que más buscan las empresas</h3>
+                  <p>Duración: 10 min</p>
+                </div>
+              </div>
+              <div class="video-tarjeta">
+                <div class="video-miniatura">Video 5</div>
+                <div class="video-info">
+                  <h3>Consejos para trabajar en equipo</h3>
+                  <p>Duración: 7 min</p>
+                </div>
+              </div>
+              <div class="video-tarjeta">
+                <div class="video-miniatura">Video 6</div>
+                <div class="video-info">
+                  <h3>Comunicación efectiva en el trabajo</h3>
+                  <p>Duración: 9 min</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- === MODAL INSTRUCCIONES CV (Botón Flotante) === -->
+  <div class="overlay" id="overlay-instrucciones"></div>
+  <div class="modal-instrucciones" id="modal-instrucciones">
+    <div class="modal-instrucciones-header">
+      <h3 class="modal-instrucciones-titulo">¿Cómo hacer un CV?</h3>
+      <button class="cerrar-modal-instrucciones" id="cerrar-instrucciones">&times;</button>
+    </div>
+    <ul class="pasos-cv">
+      <li>Elige un formato limpio y profesional.</li>
+      <li>Incluye tus datos personales (nombre, contacto).</li>
+      <li>Agrega un perfil profesional breve.</li>
+      <li>Lista tu formación académica.</li>
+      <li>Incluye tus habilidades blandas y técnicas.</li>
+      <li>Añade experiencia laboral (aunque sea voluntaria o pasantías).</li>
+      <li>Destaca logros relevantes.</li>
+      <li>Revisa ortografía y gramática.</li>
+      <li>Guárdalo en PDF con un nombre claro.</li>
+    </ul>
+  </div>
+
+  <!-- === BOTÓN FLOTANTE (Hoja) === -->
+  <button class="boton-flotante" id="btn-abrir-instrucciones">📋</button>
+
+  <!-- === FORMULARIO PARA CREAR CV === -->
+  <div class="overlay" id="overlay-formulario"></div>
+  <div class="formulario-cv" id="formulario-cv">
+    <h3>Crea tu CV</h3>
+    <form id="cv-form">
+      <label for="nombre">Nombre Completo:</label>
+      <input type="text" id="nombre" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="telefono">Teléfono:</label>
+      <input type="tel" id="telefono">
+
+      <label for="perfil">Perfil Profesional:</label>
+      <textarea id="perfil" placeholder="Breve descripción de tus objetivos y habilidades..."></textarea>
+
+      <label for="educacion">Educación:</label>
+      <textarea id="educacion" placeholder="Ej: Universidad X, Carrera Y, Año de inicio y fin"></textarea>
+
+      <label for="experiencia">Experiencia Laboral (Opcional):</label>
+      <textarea id="experiencia" placeholder="Ej: Empresa Z, Cargo W, Fechas, Logros"></textarea>
+
+      <label for="habilidades">Habilidades Blandas y Técnicas:</label>
+      <textarea id="habilidades" placeholder="Ej: Comunicación, Trabajo en equipo, Adobe Photoshop..." required></textarea>
+
+      <label for="disponibilidad">Disponibilidad:</label>
+      <select id="disponibilidad">
+        <option value="full">Tiempo Completo</option>
+        <option value="part">Medio Tiempo</option>
+        <option value="freelance">Freelance</option>
+        <option value="practicas">Prácticas</option>
+      </select>
+
+      <div class="formulario-cv-botones">
+        <button type="button" class="boton-cancelar-cv" id="cerrar-formulario">Cancelar</button>
+        <button type="submit" class="boton-enviar-cv">Crear CV</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- === NOTIFICACIÓN === -->
+  <div class="notificacion" id="notificacion">
+    <span class="notificacion-icono" id="notificacion-icono">✓</span>
+    <span class="notificacion-mensaje" id="notificacion-mensaje">¡Éxito!</span>
+  </div>
+
+  <footer class="footer-cuadricula-1">
+    <p>&copy; Mi Primera Chamba 2025 - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // --- CÓDIGO DEL FONDO ANIMADO (Tomado de informacion.html) ---
+    // Incluir Three.js
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/88/three.min.js';
+    script.onload = () => {
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const renderer = new THREE.WebGLRenderer({ alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const material = new THREE.ShaderMaterial({
+            uniforms: {
+                u_time: { value: 0 },
+                u_mouse: { value: new THREE.Vector2(0.5, 0.5) },
+                u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+            },
+            vertexShader: `
+                void main() {
+                    gl_Position = vec4( position, 1.0 );
+                }
+            `,
+            fragmentShader: `
+                uniform float u_time;
+                uniform vec2 u_mouse;
+                uniform vec2 u_resolution;
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    uv.x *= u_resolution.x / u_resolution.y;
+
+                    vec2 mouse = u_mouse;
+                    mouse.x *= u_resolution.x / u_resolution.y;
+
+                    float wave1 = sin(uv.x * 10.0 + u_time * 0.5) * 0.5 + 0.5;
+                    float wave2 = cos(uv.y * 8.0 + u_time * 0.3) * 0.5 + 0.5;
+                    float wave3 = sin((uv.x + uv.y) * 6.0 + u_time * 0.7) * 0.5 + 0.5;
+
+                    float pattern = (wave1 + wave2 + wave3) / 3.0;
+
+                    vec3 color = vec3(
+                        sin(pattern * 3.14159 + u_time * 0.1) * 0.5 + 0.5,
+                        cos(pattern * 3.14159 * 0.7 + u_time * 0.15) * 0.5 + 0.5,
+                        sin(pattern * 3.14159 * 1.3 + u_time * 0.2) * 0.5 + 0.5
+                    );
+
+                    vec2 mouseEffect = (uv - mouse) * 0.1;
+                    uv += mouseEffect * sin(u_time * 0.5);
+
+                    float dist = distance(uv, vec2(0.5, 0.5));
+                    float vignette = smoothstep(0.8, 0.2, dist);
+                    color *= vignette;
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `,
+            side: THREE.DoubleSide
+        });
+
+        const geometry = new THREE.PlaneGeometry(2, 2);
+        const quad = new THREE.Mesh(geometry, material);
+        scene.add(quad);
+
+        function render(t) {
+            requestAnimationFrame(render);
+            material.uniforms.u_time.value = t * 0.001;
+            renderer.render(scene, camera);
+        }
+        render(0);
+
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            material.uniforms.u_resolution.value.set(window.innerWidth, window.innerHeight);
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            material.uniforms.u_mouse.value.x = e.clientX / window.innerWidth;
+            material.uniforms.u_mouse.value.y = 1.0 - e.clientY / window.innerHeight;
+        });
+    };
+    document.head.appendChild(script);
+
+    // --- CÓDIGO DEL BOTÓN FLOTANTE Y MODAL ---
+    const btnAbrirInstrucciones = document.getElementById('btn-abrir-instrucciones');
+    const modalInstrucciones = document.getElementById('modal-instrucciones');
+    const overlayInstrucciones = document.getElementById('overlay-instrucciones');
+    const btnCerrarInstrucciones = document.getElementById('cerrar-instrucciones');
+
+    btnAbrirInstrucciones.addEventListener('click', () => {
+      modalInstrucciones.style.display = 'block';
+      overlayInstrucciones.style.display = 'block';
+    });
+
+    btnCerrarInstrucciones.addEventListener('click', () => {
+      modalInstrucciones.style.display = 'none';
+      overlayInstrucciones.style.display = 'none';
+    });
+
+    overlayInstrucciones.addEventListener('click', () => {
+      modalInstrucciones.style.display = 'none';
+      overlayInstrucciones.style.display = 'none';
+    });
+
+    // --- CÓDIGO DEL FORMULARIO CV ---
+    const btnAbrirFormulario = document.getElementById('btn-abrir-formulario');
+    const formularioCV = document.getElementById('formulario-cv');
+    const overlayFormulario = document.getElementById('overlay-formulario');
+    const btnCerrarFormulario = document.getElementById('cerrar-formulario');
+    const cvForm = document.getElementById('cv-form');
+
+    btnAbrirFormulario.addEventListener('click', () => {
+      formularioCV.style.display = 'block';
+      overlayFormulario.style.display = 'block';
+    });
+
+    btnCerrarFormulario.addEventListener('click', () => {
+      formularioCV.style.display = 'none';
+      overlayFormulario.style.display = 'none';
+    });
+
+    overlayFormulario.addEventListener('click', () => {
+      formularioCV.style.display = 'none';
+      overlayFormulario.style.display = 'none';
+    });
+
+    cvForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Aquí iría la lógica para "crear" el CV (guardarlo, enviarlo, etc.)
+      // Por ahora, solo mostramos una notificación
+      formularioCV.style.display = 'none';
+      overlayFormulario.style.display = 'none';
+      cvForm.reset(); // Limpiar el formulario
+      mostrarNotificacion('success', '¡Tu CV ha sido creado exitosamente!');
+    });
+
+    // --- FUNCIONALIDAD DE NOTIFICACIONES ---
+    const notificacion = document.getElementById('notificacion');
+    const notificacionIcono = document.getElementById('notificacion-icono');
+    const notificacionMensaje = document.getElementById('notificacion-mensaje');
+
+    function mostrarNotificacion(tipo, mensaje) {
+        notificacionIcono.textContent = tipo === 'success' ? '✓' : '✗';
+        notificacionMensaje.textContent = mensaje;
+        notificacion.className = 'notificacion mostrar notificacion-' + tipo; // Añade clase de tipo
+
+        setTimeout(() => {
+            notificacion.classList.remove('mostrar');
+        }, 3000); // Oculta la notificación después de 3 segundos
+    }
+
+    // --- CÓDIGO DE PESTAÑAS (FORO / VIDEOS) ---
+    document.querySelectorAll('.pestana-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+
+        // Remover clase activa de botones y contenidos
+        document.querySelectorAll('.pestana-btn').forEach(b => b.classList.remove('activo'));
+        document.querySelectorAll('.contenido-pestanas > div').forEach(c => c.classList.remove('activo'));
+
+        // Agregar clase activa al botón y al contenido correspondiente
+        btn.classList.add('activo');
+        document.getElementById(targetId).classList.add('activo');
+      });
+    });
+
+  </script>
+
+</body>
+</html>
